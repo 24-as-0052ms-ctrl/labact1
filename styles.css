@@ -1,0 +1,139 @@
+/* Box sizing reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Base */
+html, body {
+    height: 100%;
+}
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg,#f6f8fb 0%, #eef3f7 100%);
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.45;
+}
+
+/* Page container */
+main {
+    max-width: 1000px;
+    margin: 28px auto;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(31,41,55,0.08);
+}
+
+/* Header */
+header {
+    padding: 28px 24px;
+    background: linear-gradient(90deg,#0f172a 0%, #0b1220 100%);
+    color: #fff;
+    border-bottom: 4px solid rgba(190,14,14,0.12);
+}
+header h1 {
+    margin: 0 0 6px 0;
+    font-size: 1.6rem;
+    letter-spacing: 0.6px;
+}
+header p {
+    margin: 0;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+}
+
+/* Image */
+main img {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto 18px auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+    object-fit: cover;
+}
+
+/* Lead paragraph (first paragraph in main) */
+main > p:first-of-type {
+    font-size: 1.02rem;
+    color: #374151;
+    margin: 0 0 20px 0;
+    padding: 0 6px;
+    border-left: 3px solid rgba(190,14,14,0.18);
+    padding-left: 12px;
+    background: linear-gradient(90deg, rgba(245,247,250,0.6), transparent);
+    border-radius: 6px;
+}
+
+/* Section headings */
+h2 {
+    color: #0f172a;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 1.25rem;
+}
+
+/* Specifications grid */
+.specifications {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+}
+.specifications p {
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(15,23,42,0.06);
+    box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    margin: 0;
+    color: #111827;
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    padding: 18px 10px;
+    background: linear-gradient(90deg,#0b1220 0%, #071025 100%);
+    color: rgba(255,255,255,0.72);
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Responsive tweaks */
+@media (min-width: 900px) {
+    main {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 28px;
+        align-items: start;
+    }
+    main img {
+        max-width: 100%;
+        margin: 0;
+    }
+    /* Move specs into the right column when space allows */
+    .specifications {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    header h1 { font-size: 1.2rem; }
+    main { padding: 18px; }
+    .specifications p { padding: 10px; font-size: 0.95rem; }
+}
+
+/* Utility */
+.muted { color: #6b7280; }
+.accent { color: #be0e0e; }
+
+/* Small accessibility focus states */
+a:focus, button:focus { outline: 3px solid rgba(190,14,14,0.22); outline-offset: 2px; }
+
+/* Keep legacy selectors from previous stylesheet for compatibility */
+.specs { padding: 15px; background-color: #222; border-radius: 10px; }
+.specs p { padding: 5px 0; }
